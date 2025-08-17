@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>تولدت مبارک</title>
+  <link href="https://cdn.fontcdn.ir/Font/Persian/Vazir/Vazir.css" rel="stylesheet">
+  <link href="https://cdn.fontcdn.ir/Font/Persian/Lalezar/Lalezar.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(to right, #ffa500, #add8e6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      font-family: Tahoma, sans-serif;
+      direction: rtl;
+      overflow: hidden;
+      margin: 0;
+      position: relative;
+    }
+
+    .container {
+      background-color: #ffe5b4;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(189, 175, 175, 0.3);
+      text-align: center;
+      max-width: 600px;
+      z-index: 1;
+    }
+
+    .surprise {
+      font-family: 'Lalezar', cursive;
+      font-size: 24px;
+      color: #ff0055;
+      margin-bottom: 20px;
+    }
+
+    .container p {
+      font-family: 'Vazir', Tahoma, sans-serif;
+      color: #333333;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .heart {
+      width: 100px;
+      height: 100px;
+      background: red;
+      border-radius: 50%;
+      margin: 30px auto;
+      cursor: pointer;
+      animation: heartbeat 1.2s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    #videoBox {
+      margin-top: 30px;
+      display: none;
+    }
+
+    #videoBox video {
+      width: 300px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.5);
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 80px;
+      background: radial-gradient(circle at 30% 30%, #ff69b4, #ff1493);
+      border-radius: 50% 50% 45% 45%;
+      animation: floatUp 4s ease-out forwards;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        bottom: -100px;
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        bottom: 100vh;
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 class="surprise">یه سوپرایز دارم برات 💝<br>یادتم باشه تا آخرم نگاش کن...</h2>
+    <p>
+سلام به آبجیه قشنگم <br>
+      آبجیه عزیزم دلم خیلی برات تنگ شده امید وارم با اینکه پیشه هم نیستیم روزای خوبیو بگذرونی ولی خب خواستم تولدتو تبریک بگم بهت<br>
+      و اینکه خواستم هم بگم که آبجی کوچولوی منی<br>
+      اگه دوست داشتی روی دایره پایین کلیک کن.
+      اینم با تمامه احساسم برات آماده کردم
+    </p>
+    <div class="heart"></div>
+    <div id="videoBox">
+      <video id="loveVideo" controls>
+        <source src="shakiba.mp4" type="video/mp4">
+        مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+      </video>
+    </div>
+  </div>
+
+  <script>
+    const heart = document.querySelector('.heart');
+    const videoBox = document.getElementById('videoBox');
+    const loveVideo = document.getElementById('loveVideo');
+
+    heart.addEventListener('click', () => {
+      // نمایش ویدیو
+      videoBox.style.display = 'block';
+      loveVideo.play();
+      heart.style.display = 'none';
+
+      // ایجاد بادکنک
+      const balloon = document.createElement('div');
+      balloon.classList.add('balloon');
+      document.body.appendChild(balloon);
+
+      // حذف بادکنک بعد از پایان انیمیشن
+      setTimeout(() => {
+        balloon.remove();
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
